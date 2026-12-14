@@ -62,6 +62,8 @@ If there is a mock, also note its layout, colours, fonts, images and the order o
 
 If the mock is a Claude Design HTML export, read the exact colours, font families and font weights from its CSS. Put page-wide ones in the theme (`theme.tokens`), not on single widgets.
 
+To answer what a campaign looks like (its colors, fonts, sizes, spacing), read `theme.effective` from the export, never `theme.tokens` alone and never a guess: `theme.tokens` holds only the campaign's own changes. `theme.effective` is read-only; change a value through `theme.tokens`.
+
 **Font weights.** Only 400 and 700 load in campaigns, wherever a weight comes from: a mock, its CSS, or words in a written brief such as "light" or "semibold". Use 400 for 500 or lighter and 700 for 600 or heavier, and say which you picked. Apply refuses any other new weight with "must be one of 400, 700".
 
 ### 2. Plan the widget tree
