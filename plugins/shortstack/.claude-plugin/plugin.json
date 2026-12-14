@@ -1,0 +1,12 @@
+{
+  "name": "shortstack",
+  "displayName": "ShortStack",
+  "version": "0.10.0",
+  "description": "Build and edit ShortStack campaigns (giveaways, contests, sign-up forms and landing pages) from a brief or a design mock, with the ShortStack connector.",
+  "author": {
+    "name": "ShortStack",
+    "url": "https://www.shortstack.com"
+  },
+  "homepage": "https://www.shortstack.com",
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "shortstack": {
+      "type": "http",
+      "url": "https://mcp.shortstack.com/mcp"
+    }
+  }
+}

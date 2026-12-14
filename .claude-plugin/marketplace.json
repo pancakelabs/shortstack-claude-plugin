@@ -1,0 +1,19 @@
+{
+  "name": "shortstack",
+  "owner": {
+    "name": "ShortStack",
+    "url": "https://www.shortstack.com"
+  },
+  "metadata": {
+    "description": "ShortStack for Claude: build and edit ShortStack campaigns by describing what you want",
+    "version": "0.10.0"
+  },
+  "plugins": [
+    {
+      "name": "shortstack",
+      "displayName": "ShortStack",
+      "description": "Build and edit ShortStack campaigns from a brief or a design mock, with the ShortStack connector.",
+      "source": "./plugins/shortstack"
+    }
+  ]
+}
