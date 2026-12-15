@@ -1,7 +1,7 @@
 {
   "name": "shortstack",
   "displayName": "ShortStack",
-  "version": "0.10.2",
+  "version": "0.10.3",
   "description": "Build and edit ShortStack campaigns (giveaways, contests, sign-up forms and landing pages) from a brief or a design mock, with the ShortStack connector.",
   "author": {
     "name": "ShortStack",
@@ -9,5 +9,21 @@
   },
   "homepage": "https://www.shortstack.com",
   "license": "MIT",
-  "privacyPolicyUrl": "https://www.shortstack.com/privacy-policy/"
+  "privacyPolicyUrl": "https://www.shortstack.com/privacy-policy/",
+  "repository": "https://github.com/pancakelabs/shortstack-claude-plugin",
+  "documentationUrl": "https://www.shortstack.com/help/connect-claude-to-shortstack/",
+  "supportUrl": "https://www.shortstack.com/help/contact/",
+  "termsOfServiceUrl": "https://www.shortstack.com/terms-and-conditions/",
+  "keywords": [
+    "marketing",
+    "giveaway",
+    "sweepstakes",
+    "contest",
+    "landing page",
+    "sign-up form",
+    "lead generation",
+    "email list",
+    "campaign builder",
+    "promotion"
+  ]
 }
