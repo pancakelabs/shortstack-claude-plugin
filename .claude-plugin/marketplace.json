@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "ShortStack for Claude: build and edit ShortStack campaigns by describing what you want",
-    "version": "0.10.1"
+    "version": "0.10.2"
   },
   "plugins": [
     {
