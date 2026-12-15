@@ -15,15 +15,9 @@ A ShortStack account with ShortStack's new campaign builder. If your account doe
 - **The `build-campaign` skill:** written instructions that teach Claude how to build and edit a ShortStack campaign safely.
 - **The ShortStack connector,** at `https://mcp.shortstack.com/mcp`. The connector is how Claude reads and changes your campaigns. The first time you use it, a ShortStack page opens: sign in, choose whether Claude may only read your campaigns or also change them, and click **Allow**.
 
-## Install
+## Add it
 
-- **Claude (web, desktop and mobile):** add ShortStack from Claude's directory, then sign in to ShortStack when asked.
-- **Claude Code:** type these two lines, then start a new session:
-
-  ```
-  /plugin marketplace add pancakelabs/shortstack-claude-plugin
-  /plugin install shortstack@shortstack
-  ```
+Add ShortStack from Claude's plugin directory, then sign in to ShortStack when asked.
 
 ## Try it
 
@@ -39,7 +33,7 @@ Claude can't publish a campaign, set up instant win prizes, build quizzes, or ch
 
 ## Your data
 
-This plugin contains only instructions and the connector's address. It runs no code on your computer. When Claude uses the connector, your requests and campaign content go between Claude and ShortStack's server at `mcp.shortstack.com`, signed in as you, and reach only campaigns in the ShortStack account you connected. Where Claude can run commands on your computer (such as Claude Code), it can upload an image file you give it to your ShortStack media library: it sends the file with `curl` to a one-time upload address the connector gives it. Elsewhere, you upload images yourself through a ShortStack link. See ShortStack's [privacy policy](https://www.shortstack.com/privacy-policy/) and [terms](https://www.shortstack.com/terms-and-conditions/).
+This plugin contains only instructions and the connector's address. It runs no code on your computer. When Claude uses the connector, your requests and campaign content go between Claude and ShortStack's server at `mcp.shortstack.com`, signed in as you, and reach only campaigns in the ShortStack account you connected. Where Claude can read files on your computer (such as Claude Code), it can upload an image file you give it to your ShortStack media library: it sends the file straight to a one-time upload address the connector gives it. Elsewhere, you upload images yourself through a ShortStack link. See ShortStack's [privacy policy](https://www.shortstack.com/privacy-policy/) and [terms](https://www.shortstack.com/terms-and-conditions/).
 
 You can disconnect ShortStack at any time in Claude's settings, under **Connectors**.
 

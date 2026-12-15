@@ -28,7 +28,7 @@ After that, each person connects it from their own ChatGPT, signs in to ShortSta
 
 To add the skill on its own, go to **Plugins**, open the **Skills** tab, select **Add**, then **Upload from your computer**.
 
-If the ShortStack plugin is installed, it brings the skill and the connector together; each person still signs in to ShortStack once. Publishing the plugin to the workspace needs a workspace admin.
+If the ShortStack plugin is added, it brings the skill and the connector together; each person still signs in to ShortStack once. Publishing the plugin to the workspace needs a workspace admin.
 
 If a save is refused because the connection can only read campaigns, disconnect the ShortStack connector in ChatGPT, connect again, and choose **Read and change campaigns** on the ShortStack page.
 

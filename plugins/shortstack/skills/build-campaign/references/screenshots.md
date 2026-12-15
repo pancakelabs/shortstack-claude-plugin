@@ -10,7 +10,7 @@ A screenshot shows the last saved version. A dry run changes nothing on screen, 
 
 - The whole page is the default (`full_page: true`). It is cut off at 8000 px tall. The tool says so; report the missing bottom in "Screenshots checked".
 - Over 2000 px tall, the app may show you a shrunk copy, so small text may be unreadable. The tool's warning starts above 2000 px.
-- If you can run shell commands on the person's computer (for example Claude Code, which also saves the full-size image as a file), crop that saved file and read the crop. On macOS, `sips` can crop it if Bash is allowed.
+- If you can work with files on the person's computer (for example Claude Code, which also saves the full-size image as a file), crop that saved file and read the crop.
 - Otherwise, or as well, ask again with `full_page: false`, which gives only the first 900 px.
 
 ## Errors
