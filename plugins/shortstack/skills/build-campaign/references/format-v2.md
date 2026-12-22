@@ -11,14 +11,19 @@
 - `lists`: `[{ref, id, name}]`. Data lists (where entries are stored).
 - `widgets`: the widget tree.
 
-A widget node can hold these keys: `name`, `type`, `title`, `settings`, `style`, `list`, `field`, `library_field`, `links`, `visibility`, `share_enabled`, `background_image_id`, `share_image_id`, `children`. Widgets carry no ids: they are matched by `name`. The export does carry other ids: `campaign.id` and `user_id`, `lists[].id`, theme ids and image ids. Leave those as exported and never make one up. A list with an `id` must be one of the owner's lists, and that is how an existing list is matched.
+A widget node can hold these keys: `name`, `ref` (a new widget only), `type`, `title`, `settings`, `style`, `list`, `field`, `library_field`, `links`, `visibility`, `share_enabled`, `background_image_id`, `share_image_id`, `children`. Widgets carry no ids: they are matched by `name`. The export does carry other ids: `campaign.id` and `user_id`, `lists[].id`, theme ids and image ids. Leave those as exported and never make one up. A list with an `id` must be one of the owner's lists, and that is how an existing list is matched.
 
 ## Names
 
-- `name` is the widget's identity and its CSS id. It matches `/\A[a-z][a-z0-9_]*\z/`.
-- On a new widget `name` is optional; the server picks one and returns it in `operations`. Set it yourself when a later operation must refer to the new widget.
+- `name` is the widget's identity and its CSS ID. A widget the campaign already has is matched by its name, whatever that name is.
+- A new widget's name is automatic, exactly as when someone adds a widget in the builder: the type, then a number once that is taken (`rich_text`, `rich_text2`, `rich_text3`). You can't choose it. A `name` the campaign doesn't have is refused with a 422.
+- To point at a new widget from somewhere else in the same change, give it a `ref` instead of a name. A ref follows the same rules as a name: lowercase letters, digits and underscores, starting with a letter. It can't be a name the campaign already has, and each ref is used once.
+- Write the ref anywhere that change names a widget: `widget`, `parent` and `after` in operations, an Action's steps and triggers, settings that name a widget (such as `share_widget_name` and `paging_widget`), `form_widget_name` in points, a link's `target`, `href: "#<ref>"` and `action: "<ref>.trigger"`, and Rich Text merge codes such as `{{ <ref>.title }}`. The server puts the real name in before it saves.
+- Custom CSS and a Code widget's content can't use a ref: apply refuses `#<ref>` there. Save the change first, then write the widget's real name.
+- A ref lasts for one apply. The dry run and the real apply both return `names`, which gives the name each ref got (`{"intro": "rich_text2"}`), and both give the same names. Use those names from then on, in later changes and in your report.
+- A new widget with neither `name` nor `ref` also gets an automatic name.
 - `type` may be left out on a widget the campaign already has; it's taken from the stored widget with that name. A new widget needs `type`.
-- A name can't be renamed, and `type` can't change. To change either, you'd have to delete the widget and add a new one. That loses its stats, so tell the person first.
+- A name can't be changed, and `type` can't change. To change either, you'd have to delete the widget and add a new one. That loses its stats, so tell the person first.
 - `children` is allowed only on types whose catalog entry allows children. The order in `children` is the position on the page.
 
 ## References by name
@@ -51,7 +56,7 @@ A widget node can hold these keys: `name`, `type`, `title`, `settings`, `style`,
 
 `apply_campaign` sends either a `document` or `operations`, never both. Always pass `dry_run` and, with a document, `mode`.
 
-- A dry run saves nothing. It returns `applied`, `summary`, `operations`, `warnings`, `digest` and `undo`.
+- A dry run saves nothing. It returns `applied`, `summary`, `operations`, `names`, `warnings`, `digest` and `undo`. `operations` and `names` show the real names new widgets will get.
 - A real apply (`dry_run: false`) is one undo step and returns the new digest. Use that digest next.
 - 422: every problem is listed with a path, and nothing was saved. Fix them all, then dry-run again.
 - 409: the campaign changed since your export. A dry run doesn't check the digest, so the 409 comes on the real save. Export again, re-plan, and show a new dry run. Never resend the same change with just a new digest. A 409 saying someone is changing it right now only means wait a moment and resend; exporting again first is still safe.
@@ -78,13 +83,18 @@ Set refer-a-friend points to 5. Without `raf_enabled: true` the dry run warns, a
 {"op": "update", "widget": "form_container", "settings": {"raf_enabled": true, "raf_points": 5}}
 ```
 
-Add a text block after the header:
+Add a text block after the header, and a button that jumps to it:
 
 ```json
-{"op": "add", "parent": null, "after": "header",
- "widget": {"name": "intro", "type": "rich_text", "title": "Intro",
-            "settings": {"content": "<p>Enter to win.</p>"}}}
+[{"op": "add", "parent": null, "after": "header",
+  "widget": {"ref": "intro", "type": "rich_text", "title": "Intro",
+             "settings": {"content": "<p>Enter to win.</p>"}}},
+ {"op": "add", "parent": null, "after": "intro",
+  "widget": {"type": "buttons", "title": "Jump to intro",
+             "links": [{"label": "Read more", "href": "#intro", "new_window": false}]}}]
 ```
+
+The result's `names` says which name `intro` got, such as `{"intro": "rich_text2"}`; the saved link points at `#rich_text2`.
 
 `content` is the rich text key (kind html). Get the keys for other types from `get_catalog`.
 

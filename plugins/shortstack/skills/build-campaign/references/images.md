@@ -10,7 +10,7 @@ Call `list_media` before uploading anything. Pass `query` with a word from the f
 
 Steps 3 to 7 apply only if you can read files on the person's own computer and send them over the web yourself (for example Claude Code, a Code session in the Claude desktop app). Running code isn't enough on its own: where code runs in a sandbox (claude.ai chat with code execution, ChatGPT, Microsoft 365 Copilot), it can't see the person's files.
 
-Otherwise the person uploads the file through ShortStack's media library. Call `open_media_library` and give its link, following "Upload it yourself with the link" below. In Claude (claude.ai chat, even with code execution, or the phone app), say plainly first: "Uploading a file needs a Code session in the Claude desktop app (the Code tab). Open one there and ask again, or upload it yourself with this link." In other apps, just give the link.
+Otherwise the person uploads the file through ShortStack's media library. Call `open_media_library` and give its link, following "Upload it yourself with the link" below. In any Claude app, including a Code session that can't reach their files or the web, always say plainly first: "Uploading a file needs a Code session in the Claude desktop app (the Code tab). Open one there and ask again, or upload it yourself with this link." In other apps (ChatGPT, Microsoft 365 Copilot), just give the link.
 
 ## 3. Find the file on disk
 

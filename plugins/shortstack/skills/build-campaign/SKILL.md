@@ -68,7 +68,7 @@ To answer what a campaign looks like (its colors, fonts, sizes, spacing), read `
 
 ### 2. Plan the widget tree
 
-Pick the recipe that matches the campaign type and plan the widget tree (which widgets go where, inside what) from it. Read [references/recipes.md](references/recipes.md) for the recipes and [references/format-v2.md](references/format-v2.md) for how a format v2 document is shaped: nodes, names used as references, digests, dry runs, and patch versus replace.
+Pick the recipe that matches the campaign type and plan the widget tree (which widgets go where, inside what) from it. Read [references/recipes.md](references/recipes.md) for the recipes and [references/format-v2.md](references/format-v2.md) for how a format v2 document is shaped: nodes, names and refs used as references, digests, dry runs, and patch versus replace.
 
 Keep the tree easy to edit later in the builder:
 
@@ -82,7 +82,7 @@ If the campaign needs a type AI authoring can't build yet (instant win prizes, a
 
 Call `get_catalog` with `campaign_id` and `widget_types` (at most 4 per call) for every widget type you'll add or change. For every claim from step 1, find the setting that does it. Use only keys that `get_catalog` returns for that widget type, and only if its `available` is `true` (`false` means the campaign owner lacks that feature; `null` means it can't be checked from this login, so don't set it either). A widget type with `described: false` has no setting list yet, so leave its settings alone.
 
-Read [references/traps.md](references/traps.md). It covers settings that look right but aren't, settings and locked widgets only ShortStack staff can change, what can't be done (publishing, changing a widget's `name`), and the screenshot limit.
+Read [references/traps.md](references/traps.md). It covers settings that look right but aren't, settings and locked widgets only ShortStack staff can change, what can't be done (publishing, choosing or changing a widget's `name`), and the screenshot limit.
 
 A claim with no setting goes in the report under "Not done — needs you". So does a claim you could only partly meet, with what you did instead.
 
@@ -103,6 +103,7 @@ Follow hard rules 2, 3, 4 and 9.
 3. If the dry run is refused with a 422 (the change broke the catalog's rules), it lists every problem. Fix them all in one go and dry-run again.
 4. After the go-ahead (or under rule 3's exception, when it clearly applies), call `apply_campaign` again with the same arguments and `dry_run: false`.
 5. Keep the new digest the real apply returns. You need it for the next apply or an undo.
+6. New widgets get automatic names, as in the builder. Give a new widget a `ref` when the same change must point at it, and read the names each ref got from the result's `names`. Use those names from then on.
 
 Limits on one apply: the whole request under 2 MB, at most 500 widgets and 2,000 operations. Each real apply is one undo step. A real apply needs a connection with "Read and change campaigns"; if it's refused for that, give the person the reconnect steps for their app from [references/connect.md](references/connect.md).
 

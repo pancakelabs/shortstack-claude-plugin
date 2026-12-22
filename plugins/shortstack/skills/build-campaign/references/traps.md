@@ -101,7 +101,7 @@ Fancy checkbox icons replace the browser's own box. Turn them on for every field
 
 ## Not available
 
-There is no tool to publish, and a widget's `name` can't change (its `title` can). Find the campaign with `list_campaigns` or a pasted builder link rather than asking for its ID. You can upload an image file only where you can read files on the person's own computer and send them over the web yourself (for example Claude Code; not claude.ai chat, even with code execution, ChatGPT or Microsoft 365 Copilot); elsewhere the person uploads it through the `open_media_library` link. See [images.md](images.md). Never type an image URL. Report the rest.
+There is no tool to publish. A widget's `name` (its CSS ID) is automatic and can't change (its `title` can); use a `ref` to point at a new widget within one change. Find the campaign with `list_campaigns` or a pasted builder link rather than asking for its ID. You can upload an image file only where you can read files on the person's own computer and send them over the web yourself (for example Claude Code; not claude.ai chat, even with code execution, ChatGPT or Microsoft 365 Copilot); elsewhere the person uploads it through the `open_media_library` link. See [images.md](images.md). Never type an image URL. Report the rest.
 
 ## Limits
 

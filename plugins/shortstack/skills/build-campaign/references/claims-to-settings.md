@@ -36,5 +36,5 @@ Each one goes in the report under "Not done — needs you", with what you did in
 - **Official rules link:** a link inside `rich_text.content`, or a link on a Buttons widget. If the brief gives no URL, ask for it. Never invent one.
 - **Instant win prizes:** the Instant Win setup is refused: `instant_win`, `instant_win_v2_config_id` and `instant_win_v2_draft`. Report: set prizes up in the builder by hand. The messages `instant_winner`, `instant_prize` and `non_instant_winner` are plain text on the Form Container and may be set.
 - **Weighted odds:** chosen when winners are picked, not saved in the campaign. Say so in "Before you pick winners".
-- **Publishing, changing a widget's `name`:** no tool. Report each. (Images can be added: see [images.md](images.md).)
+- **Publishing, choosing or changing a widget's `name` (its CSS ID):** no tool. New widgets get automatic names, as in the builder. Report each. (Images can be added: see [images.md](images.md).)
 - **Builder limits:** a single "Full name" field layout, a badge or pill style, a gradient page background (an image background works: see [images.md](images.md)). Report these as things the builder can't do.

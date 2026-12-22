@@ -2,7 +2,7 @@
 
 Use this in step 2 of the workflow. Each recipe is a starting widget tree for one kind of campaign. Change it to fit the brief; don't copy it blindly. `get_catalog` is the source of truth for types and settings. This file does not list settings: for what a claim sets, see [claims-to-settings.md](claims-to-settings.md); for how a document is shaped, [format-v2.md](format-v2.md); for what goes wrong, [traps.md](traps.md).
 
-How to read a tree: `name type — key settings`. A widget indented under another is its child. The names (`card`, `name_field` and so on) are suggestions. A name must be unique in the campaign; pick others if these are taken or the brief suggests better. Set a name yourself when a later change must point at the widget.
+How to read a tree: `label type — key settings`. A widget indented under another is its child. The labels (`card`, `name_field` and so on) are refs, not names: a new widget's name is automatic, as in the builder. Give each new widget its label as `ref`, use the label wherever the tree points at that widget (such as `share_widget_name: share`), and read the real names from the result's `names`. For a widget the campaign already has, use the name the export shows. See "Names" in [format-v2.md](format-v2.md).
 
 A field is a form box the visitor fills in. A Form Container holds the fields and the submit button, and saves each entry to a data list. Call `list_lists` first and reuse the owner's list; the trees say `entries` as a stand-in. `list` is a node field (a key beside `settings`), not a setting.
 
@@ -94,7 +94,7 @@ Then plan two changes, both with `operations` (`update` and `add`):
 ```json
 [{"op": "update", "widget": "card", "visibility": {"hidden_at": "2027-07-01T00:00:00-04:00"}},
  {"op": "add", "parent": null, "after": "card",
-  "widget": {"name": "closed_message", "type": "rich_text", "title": "Contest ended message",
+  "widget": {"ref": "closed_message", "type": "rich_text", "title": "Contest ended message",
              "settings": {"content": "<h2>This giveaway has ended</h2><p>Thanks to everyone who entered!</p>"},
              "visibility": {"visible_at": "2027-07-01T00:00:00-04:00"}}}]
 ```
